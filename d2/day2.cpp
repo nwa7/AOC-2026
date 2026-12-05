@@ -5,7 +5,7 @@
 
 int process_distance(const std::string& filename, const std::string& path){
     std::string lines;
-    getString(filename, lines);
+    get_string(filename, lines);
     int curr_pos = 0;
     int distance = 0;
     for(char letter:lines)
@@ -28,7 +28,7 @@ int process_distance(const std::string& filename, const std::string& path){
 int rearranged_distance(const std::string& filename, const std::string& path)
 {
     std::string lines;
-    getString(filename, lines);
+    get_string(filename, lines);
     std::string rearranged_lines;
     
     char first_char = lines.at(0);

@@ -1,34 +1,53 @@
 #include <iostream>
 #include <string>
 #include <vector>
-#include "../getInput.cpp"
+#include "../getInput.hpp"
 
-int count_instructions(std::string& path)
+int count_instructions(const std::string& path)
 {
     int sum = 0;
     std::vector<std::string> lines;
-    get_string_lines(path)
-    ssize_t lines_nb = lines.size();
-    if (lines_nb == 0)
-    {
+
+    if (!get_string_lines(path, lines))
         return sum;
-    }
-    for (auto n = 0; n < lines_nb; ++n)
+
+    for (const std::string& barcode : lines)
     {
-        ssize_t size = lines_nb[n].size();
-        int instr = 0;
-        for (auto instr_size = 1; instr_size < size; ++instr_size)
+        int n = barcode.size();
+
+        for (int len = 1; len <= n; ++len)
         {
-            
-            for (auto index = 0; index < size; ++index)
+            std::vector<char> pattern(len, '?');
+
+            bool valid = true;
+
+            for (int i = 0; i < n; ++i)
             {
-                if(lines_nb[n][index] == )
+                if (barcode[i] == '?')
+                    continue;
+
+                int position = i % len;
+
+                if (pattern[position] == '?')
+                {
+                    pattern[position] = barcode[i];
+                }
+                else if (pattern[position] != barcode[i])
+                {
+                    valid = false;
+                    break;
+                }
             }
 
+            if (valid)
+            {
+                sum += len;
+                break;
+            }
         }
-
     }
 
+    return sum;
 }
 
 
